@@ -6,6 +6,8 @@ The first release contains three weeks of training: nine strength sessions and s
 
 Sessions contain 10, 12 or 14 active minutes according to the selected level, including a 2-minute warm-up and a 2-minute cooldown with stretching. Each session has a warm-up and cooldown matched to its main movements, with four 30-second movements in each block. The first cooldown movement eases the pace before three targeted stretches. The preview explains the muscle focus and shows each demonstration. Day 19 repeats day 1 for comparison. Rest is tracked separately. Timed practice also counts toward the hard 15-minute active cap. Onboarding asks about experience, goals, equipment, schedule, floor capability and exercise restrictions before assigning a routine. Progress stays in the current browser.
 
+Each timed movement has a **Skip exercise** control (or **Skip practice**), and every rest has **Skip break** alongside the option to add 30 seconds. Skipping advances only the current interval, preserves pause/play state and credits no skipped time. Skips are saved in the session journal; a session with no active movement is not marked complete, and sessions with skipped movements are excluded from the day 1/day 19 comparison.
+
 ## Run and check
 
 Serve `public/` using a static web server, for example:
