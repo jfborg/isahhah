@@ -2,342 +2,867 @@
   "model": "/media/3d/instructor.glb",
   "clips": {
     "squat": {
-      "duration": 6,
-      "view": "standing"
+      "duration": 5.28,
+      "view": "standing",
+      "reps": 2,
+      "marks": {
+        "start": 0,
+        "mid": 0.769,
+        "work": 1.504
+      }
     },
     "chairSquat": {
-      "duration": 6,
+      "duration": 4.1,
       "view": "standing",
-      "prop": "chair"
+      "prop": "chair",
+      "reps": 1,
+      "marks": {
+        "start": 0,
+        "mid": 0.8,
+        "work": 2.667
+      }
     },
     "shallowSquat": {
-      "duration": 6,
-      "view": "standing"
+      "duration": 4.3,
+      "view": "standing",
+      "reps": 2,
+      "marks": {
+        "start": 0,
+        "mid": 0.633,
+        "work": 1.167
+      }
     },
     "pauseSquat": {
-      "duration": 6,
-      "view": "standing"
+      "duration": 3.6,
+      "view": "standing",
+      "reps": 1,
+      "marks": {
+        "start": 0,
+        "mid": 0.8,
+        "work": 2.433
+      }
     },
     "slowSquat": {
-      "duration": 6,
-      "view": "standing"
+      "duration": 4.52,
+      "view": "standing",
+      "reps": 1,
+      "marks": {
+        "start": 0,
+        "mid": 1.662,
+        "work": 3.324
+      }
     },
     "calf": {
-      "duration": 6,
+      "duration": 4.6,
       "view": "standing",
-      "prop": "support"
+      "prop": "support",
+      "reps": 2,
+      "marks": {
+        "start": 0,
+        "mid": 0.5,
+        "work": 0.833
+      }
     },
     "slowCalf": {
-      "duration": 6,
+      "duration": 3.98,
       "view": "standing",
-      "prop": "support"
+      "prop": "support",
+      "reps": 1,
+      "marks": {
+        "start": 0,
+        "mid": 0.535,
+        "work": 0.936
+      }
     },
     "splitL": {
-      "duration": 6,
+      "duration": 5.24,
       "view": "standing",
-      "prop": "support"
+      "prop": "support",
+      "reps": 2,
+      "marks": {
+        "start": 0,
+        "mid": 0.768,
+        "work": 1.502
+      }
     },
     "splitR": {
-      "duration": 6,
+      "duration": 5.24,
       "view": "standing",
-      "prop": "support"
+      "prop": "support",
+      "reps": 2,
+      "marks": {
+        "start": 0,
+        "mid": 0.768,
+        "work": 1.502
+      }
     },
     "splitSwitch": {
-      "duration": 12,
+      "duration": 7.4,
       "view": "standing",
-      "prop": "support"
+      "prop": "support",
+      "reps": 2,
+      "marks": {
+        "start": 0,
+        "mid": 0.933,
+        "work": 1.867,
+        "other": 5.567
+      }
     },
     "reverse": {
-      "duration": 12,
-      "view": "standing"
+      "duration": 5.3,
+      "view": "standing",
+      "reps": 2,
+      "marks": {
+        "start": 0,
+        "mid": 0.5,
+        "work": 1.2,
+        "other": 3.867
+      }
     },
     "lateral": {
-      "duration": 12,
-      "view": "standing"
+      "duration": 5.2,
+      "view": "standing",
+      "reps": 2,
+      "marks": {
+        "start": 0,
+        "mid": 0.5,
+        "work": 1.1,
+        "other": 3.7
+      }
     },
     "sideSquat": {
-      "duration": 12,
-      "view": "standing"
+      "duration": 4.8,
+      "view": "standing",
+      "reps": 2,
+      "marks": {
+        "start": 0,
+        "mid": 0.533,
+        "work": 1.033,
+        "other": 3.433
+      }
     },
     "hinge": {
-      "duration": 6,
-      "view": "standing"
+      "duration": 5.84,
+      "view": "standing",
+      "reps": 2,
+      "marks": {
+        "start": 0,
+        "mid": 0.901,
+        "work": 1.669
+      }
     },
     "staggerHinge": {
-      "duration": 12,
-      "view": "standing"
+      "duration": 7.2,
+      "view": "standing",
+      "reps": 2,
+      "marks": {
+        "start": 0,
+        "mid": 0.267,
+        "work": 3.133,
+        "other": 6.733
+      }
     },
     "sumoSquat": {
-      "duration": 6,
-      "view": "standing"
+      "duration": 5.32,
+      "view": "standing",
+      "reps": 2,
+      "marks": {
+        "start": 0,
+        "mid": 0.765,
+        "work": 1.529
+      }
     },
     "narrowSquat": {
-      "duration": 6,
-      "view": "standing"
+      "duration": 5.14,
+      "view": "standing",
+      "reps": 2,
+      "marks": {
+        "start": 0,
+        "mid": 0.768,
+        "work": 1.435
+      }
     },
     "wallSit": {
-      "duration": 6,
+      "duration": 4.2,
       "view": "standing",
-      "prop": "backWall"
+      "prop": "backWall",
+      "reps": 1,
+      "marks": {
+        "start": 0,
+        "mid": 0.933,
+        "work": 1.733
+      }
     },
     "calfSingle": {
-      "duration": 12,
+      "duration": 5.8,
       "view": "standing",
-      "prop": "support"
+      "prop": "support",
+      "reps": 2,
+      "marks": {
+        "start": 0,
+        "mid": 0.3,
+        "work": 0.5,
+        "other": 3.4
+      }
     },
     "march": {
-      "duration": 3.2,
-      "view": "standing"
+      "duration": 4.32,
+      "view": "standing",
+      "reps": 8,
+      "marks": {
+        "start": 0,
+        "mid": 0.133,
+        "work": 0.233,
+        "other": 0.798
+      }
     },
     "crossMarch": {
-      "duration": 4,
-      "view": "standing"
+      "duration": 4.08,
+      "view": "standing",
+      "reps": 6,
+      "marks": {
+        "start": 0,
+        "mid": 0.167,
+        "work": 0.301,
+        "other": 1.003
+      }
     },
     "driveMarch": {
-      "duration": 3.4,
-      "view": "standing"
+      "duration": 4,
+      "view": "standing",
+      "reps": 8,
+      "marks": {
+        "start": 0,
+        "mid": 0.133,
+        "work": 0.233,
+        "other": 0.733
+      }
     },
     "jack": {
-      "duration": 5,
-      "view": "standing"
+      "duration": 4.8,
+      "view": "standing",
+      "reps": 4,
+      "marks": {
+        "start": 0,
+        "mid": 0.3,
+        "work": 0.467,
+        "other": 1.667
+      }
     },
     "knee": {
-      "duration": 5,
-      "view": "standing"
+      "duration": 3.8,
+      "view": "standing",
+      "reps": 4,
+      "marks": {
+        "start": 0,
+        "mid": 0.2,
+        "work": 0.467,
+        "other": 1.433
+      }
     },
     "sideStep": {
-      "duration": 6,
-      "view": "standing"
+      "duration": 4.8,
+      "view": "standing",
+      "reps": 4,
+      "marks": {
+        "start": 0,
+        "mid": 0.1,
+        "work": 0.133,
+        "other": 1.333
+      }
     },
     "doubleStep": {
-      "duration": 8,
-      "view": "standing"
+      "duration": 4.4,
+      "view": "standing",
+      "reps": 2,
+      "marks": {
+        "start": 0,
+        "mid": 0.1,
+        "work": 0.133,
+        "other": 2.333
+      }
     },
     "punch": {
-      "duration": 4,
-      "view": "standing"
+      "duration": 5.1,
+      "view": "standing",
+      "reps": 6,
+      "marks": {
+        "start": 0,
+        "mid": 0.233,
+        "work": 0.3,
+        "other": 1.167
+      }
     },
     "uppercut": {
       "duration": 4,
-      "view": "standing"
+      "view": "standing",
+      "reps": 4,
+      "marks": {
+        "start": 0,
+        "mid": 0.2,
+        "work": 0.6,
+        "other": 1.6
+      }
     },
     "heelDig": {
-      "duration": 4.5,
-      "view": "standing"
+      "duration": 4,
+      "view": "standing",
+      "reps": 4,
+      "marks": {
+        "start": 0,
+        "mid": 0.267,
+        "work": 0.533,
+        "other": 1.533
+      }
     },
     "heelReach": {
       "duration": 5,
-      "view": "standing"
+      "view": "standing",
+      "reps": 4,
+      "marks": {
+        "start": 0,
+        "mid": 0.333,
+        "work": 0.5,
+        "other": 1.767
+      }
     },
     "toeTap": {
-      "duration": 4.5,
-      "view": "standing"
+      "duration": 3.68,
+      "view": "standing",
+      "reps": 4,
+      "marks": {
+        "start": 0,
+        "mid": 0.234,
+        "work": 0.468,
+        "other": 1.405
+      }
     },
     "curl": {
-      "duration": 5,
-      "view": "standing"
+      "duration": 4,
+      "view": "standing",
+      "reps": 4,
+      "marks": {
+        "start": 0,
+        "mid": 0.267,
+        "work": 0.467,
+        "other": 1.467
+      }
     },
     "forwardMarch": {
-      "duration": 7,
-      "view": "standing"
+      "duration": 4.4,
+      "view": "standing",
+      "reps": 1,
+      "marks": {
+        "start": 0,
+        "mid": 1.2,
+        "work": 2.333
+      }
     },
     "easyMarch": {
-      "duration": 4.5,
-      "view": "standing"
+      "duration": 3.84,
+      "view": "standing",
+      "reps": 6,
+      "marks": {
+        "start": 0,
+        "mid": 0.167,
+        "work": 0.301,
+        "other": 0.935
+      }
     },
     "circles": {
-      "duration": 6,
-      "view": "standing"
+      "duration": 6.4,
+      "view": "standing",
+      "reps": 1,
+      "marks": {
+        "start": 0,
+        "mid": 3.467,
+        "work": 5.2
+      }
     },
     "ankle": {
-      "duration": 6,
-      "view": "standing"
+      "duration": 5.2,
+      "view": "standing",
+      "reps": 2,
+      "marks": {
+        "start": 0,
+        "mid": 0.267,
+        "work": 0.667
+      }
     },
     "reach": {
-      "duration": 6,
-      "view": "standing"
+      "duration": 4.4,
+      "view": "standing",
+      "reps": 2,
+      "marks": {
+        "start": 0,
+        "mid": 0.533,
+        "work": 1.067,
+        "other": 3.267
+      }
     },
     "stretchL": {
-      "duration": 6,
+      "duration": 5,
       "view": "wall",
-      "wallY": -0.49
+      "wallY": -0.49,
+      "reps": 1,
+      "marks": {
+        "start": 0,
+        "mid": 1,
+        "work": 1.933
+      }
     },
     "stretchR": {
-      "duration": 6,
+      "duration": 5,
       "view": "wall",
-      "wallY": -0.49
+      "wallY": -0.49,
+      "reps": 1,
+      "marks": {
+        "start": 0,
+        "mid": 1,
+        "work": 1.933
+      }
     },
     "breathe": {
-      "duration": 7,
-      "view": "standing"
+      "duration": 4.8,
+      "view": "standing",
+      "reps": 1,
+      "marks": {
+        "start": 0,
+        "mid": 1.133,
+        "work": 2.133
+      }
     },
     "chest": {
-      "duration": 7,
-      "view": "standing"
+      "duration": 4.8,
+      "view": "standing",
+      "reps": 1,
+      "marks": {
+        "start": 0,
+        "mid": 1,
+        "work": 2
+      }
     },
     "standingCrunch": {
-      "duration": 6,
-      "view": "standing"
+      "duration": 4.4,
+      "view": "standing",
+      "reps": 4,
+      "marks": {
+        "start": 0,
+        "mid": 0.267,
+        "work": 0.567,
+        "other": 1.667
+      }
     },
     "sideLegRaise": {
-      "duration": 7,
-      "view": "standing"
+      "duration": 4.3,
+      "view": "standing",
+      "reps": 2,
+      "marks": {
+        "start": 0,
+        "mid": 0.367,
+        "work": 0.8,
+        "other": 2.967
+      }
     },
     "backLegRaise": {
-      "duration": 7,
-      "view": "standing"
+      "duration": 4.3,
+      "view": "standing",
+      "reps": 2,
+      "marks": {
+        "start": 0,
+        "mid": 0.4,
+        "work": 0.9,
+        "other": 3.067
+      }
     },
     "frontKick": {
-      "duration": 6,
-      "view": "standing"
+      "duration": 5.8,
+      "view": "standing",
+      "reps": 4,
+      "marks": {
+        "start": 0,
+        "mid": 0.367,
+        "work": 0.7,
+        "other": 2.167
+      }
     },
     "boxerStep": {
-      "duration": 5,
-      "view": "standing"
+      "duration": 3.8,
+      "view": "standing",
+      "reps": 4,
+      "marks": {
+        "start": 0,
+        "mid": 0.333,
+        "work": 0.5,
+        "other": 1.467
+      }
     },
     "stepReach": {
-      "duration": 6,
-      "view": "standing"
+      "duration": 3.5,
+      "view": "standing",
+      "reps": 2,
+      "marks": {
+        "start": 0,
+        "mid": 0.367,
+        "work": 0.833,
+        "other": 2.6
+      }
     },
     "push": {
-      "duration": 5,
-      "view": "floor"
+      "duration": 4.6,
+      "view": "floor",
+      "reps": 2,
+      "marks": {
+        "start": 0,
+        "mid": 0.633,
+        "work": 1.233
+      }
     },
     "fullPush": {
-      "duration": 5,
-      "view": "floor"
+      "duration": 4.6,
+      "view": "floor",
+      "reps": 2,
+      "marks": {
+        "start": 0,
+        "mid": 0.667,
+        "work": 1.233
+      }
     },
     "pausePush": {
-      "duration": 6,
-      "view": "floor"
+      "duration": 3.3,
+      "view": "floor",
+      "reps": 1,
+      "marks": {
+        "start": 0,
+        "mid": 0.7,
+        "work": 2.167
+      }
     },
     "wallPush": {
-      "duration": 5,
-      "view": "wall"
+      "duration": 4.6,
+      "view": "wall",
+      "wallY": -0.53,
+      "reps": 2,
+      "marks": {
+        "start": 0,
+        "mid": 0.667,
+        "work": 1.3
+      }
     },
     "bridge": {
-      "duration": 5,
-      "view": "floor"
+      "duration": 5.8,
+      "view": "floor",
+      "reps": 2,
+      "marks": {
+        "start": 0,
+        "mid": 0.633,
+        "work": 1.433
+      }
     },
     "bridgeHold": {
-      "duration": 6,
-      "view": "floor"
+      "duration": 5.4,
+      "view": "floor",
+      "reps": 1,
+      "marks": {
+        "start": 0,
+        "mid": 0.633,
+        "work": 1.167
+      }
     },
     "bridgeMarch": {
-      "duration": 8,
-      "view": "floor"
+      "duration": 3.4,
+      "view": "floor",
+      "reps": 2,
+      "marks": {
+        "start": 0,
+        "mid": 0.467,
+        "work": 0.767,
+        "other": 2.467
+      }
     },
     "wRaise": {
       "duration": 5,
-      "view": "floor"
+      "view": "floor",
+      "reps": 2,
+      "marks": {
+        "start": 0,
+        "mid": 0.567,
+        "work": 0.933
+      }
     },
     "wHold": {
-      "duration": 6,
-      "view": "floor"
+      "duration": 4.6,
+      "view": "floor",
+      "reps": 1,
+      "marks": {
+        "start": 0,
+        "mid": 0.633,
+        "work": 1.067
+      }
     },
     "wSupported": {
-      "duration": 5,
-      "view": "floor"
+      "duration": 5.8,
+      "view": "floor",
+      "reps": 2,
+      "marks": {
+        "start": 0,
+        "mid": 0.633,
+        "work": 1.1
+      }
     },
     "angel": {
-      "duration": 8,
-      "view": "floor"
+      "duration": 4.6,
+      "view": "floor",
+      "reps": 1,
+      "marks": {
+        "start": 0,
+        "mid": 1.1,
+        "work": 2.233
+      }
     },
     "deadbug": {
-      "duration": 10,
-      "view": "floor"
+      "duration": 6.2,
+      "view": "floor",
+      "reps": 2,
+      "marks": {
+        "start": 0,
+        "mid": 0.767,
+        "work": 1.467,
+        "other": 4.567
+      }
     },
     "heelSlide": {
-      "duration": 8,
-      "view": "floor"
+      "duration": 5.4,
+      "view": "floor",
+      "reps": 2,
+      "marks": {
+        "start": 0,
+        "mid": 0.7,
+        "work": 1.2,
+        "other": 3.9
+      }
     },
     "heelTap": {
-      "duration": 8,
-      "view": "floor"
+      "duration": 4.2,
+      "view": "floor",
+      "reps": 2,
+      "marks": {
+        "start": 0,
+        "mid": 0.533,
+        "work": 0.933,
+        "other": 3.033
+      }
     },
     "sideL": {
-      "duration": 6,
-      "view": "floor"
+      "duration": 7,
+      "view": "floor",
+      "mirrorView": true,
+      "reps": 1,
+      "marks": {
+        "start": 0,
+        "mid": 0.8,
+        "work": 3.1
+      }
     },
     "sideR": {
-      "duration": 6,
-      "view": "floor"
+      "duration": 7,
+      "view": "floor",
+      "reps": 1,
+      "marks": {
+        "start": 0,
+        "mid": 0.8,
+        "work": 3.1
+      }
     },
     "sideFullL": {
-      "duration": 6,
-      "view": "floor"
+      "duration": 7,
+      "view": "floor",
+      "mirrorView": true,
+      "reps": 1,
+      "marks": {
+        "start": 0,
+        "mid": 0.8,
+        "work": 3.067
+      }
     },
     "sideFullR": {
-      "duration": 6,
-      "view": "floor"
+      "duration": 7,
+      "view": "floor",
+      "reps": 1,
+      "marks": {
+        "start": 0,
+        "mid": 0.8,
+        "work": 3.067
+      }
     },
     "bird": {
-      "duration": 10,
-      "view": "floor"
+      "duration": 6.4,
+      "view": "floor",
+      "reps": 2,
+      "marks": {
+        "start": 0,
+        "mid": 0.667,
+        "work": 1.533,
+        "other": 4.733
+      }
     },
     "birdEasy": {
-      "duration": 12,
-      "view": "floor"
+      "duration": 8.4,
+      "view": "floor",
+      "reps": 2,
+      "marks": {
+        "start": 0,
+        "mid": 0.7,
+        "work": 3,
+        "other": 7.2
+      }
     },
     "birdHold": {
-      "duration": 12,
-      "view": "floor"
+      "duration": 9.8,
+      "view": "floor",
+      "reps": 2,
+      "marks": {
+        "start": 0,
+        "mid": 0.667,
+        "work": 3.3,
+        "other": 8.2
+      }
     },
     "plank": {
-      "duration": 6,
-      "view": "floor"
+      "duration": 7.2,
+      "view": "floor",
+      "reps": 1,
+      "marks": {
+        "start": 0,
+        "mid": 0.867,
+        "work": 4.833
+      }
     },
     "fullPlank": {
-      "duration": 6,
-      "view": "floor"
+      "duration": 7.2,
+      "view": "floor",
+      "reps": 1,
+      "marks": {
+        "start": 0,
+        "mid": 0.8,
+        "work": 4.8
+      }
     },
     "taps": {
-      "duration": 8,
-      "view": "floor"
+      "duration": 5.8,
+      "view": "floor",
+      "reps": 4,
+      "marks": {
+        "start": 0,
+        "mid": 0.333,
+        "work": 0.6,
+        "other": 2.067
+      }
     },
     "weightShift": {
-      "duration": 6,
-      "view": "floor"
+      "duration": 3.2,
+      "view": "floor",
+      "reps": 2,
+      "marks": {
+        "start": 0,
+        "mid": 0.267,
+        "work": 0.8,
+        "other": 2.4
+      }
     },
     "hamstringStretchL": {
-      "duration": 6,
-      "view": "standing"
+      "duration": 5,
+      "view": "standing",
+      "reps": 1,
+      "marks": {
+        "start": 0,
+        "mid": 0.967,
+        "work": 1.933
+      }
     },
     "hamstringStretchR": {
-      "duration": 6,
-      "view": "standing"
+      "duration": 5,
+      "view": "standing",
+      "reps": 1,
+      "marks": {
+        "start": 0,
+        "mid": 0.967,
+        "work": 1.933
+      }
     },
     "hipFlexorStretchL": {
-      "duration": 6,
+      "duration": 5,
       "view": "wall",
-      "wallY": -0.49
+      "wallY": -0.49,
+      "reps": 1,
+      "marks": {
+        "start": 0,
+        "mid": 1.067,
+        "work": 1.967
+      }
     },
     "hipFlexorStretchR": {
-      "duration": 6,
+      "duration": 5,
       "view": "wall",
-      "wallY": -0.49
+      "wallY": -0.49,
+      "reps": 1,
+      "marks": {
+        "start": 0,
+        "mid": 1.067,
+        "work": 1.967
+      }
     },
     "quadStretchL": {
-      "duration": 6,
+      "duration": 5,
       "view": "wall",
-      "wallY": -0.45
+      "wallY": -0.45,
+      "reps": 1,
+      "marks": {
+        "start": 0,
+        "mid": 0.933,
+        "work": 1.9
+      }
     },
     "quadStretchR": {
-      "duration": 6,
+      "duration": 5,
       "view": "wall",
-      "wallY": -0.45
+      "wallY": -0.45,
+      "reps": 1,
+      "marks": {
+        "start": 0,
+        "mid": 0.933,
+        "work": 1.9
+      }
     },
     "upperBackStretch": {
-      "duration": 6,
-      "view": "standing"
+      "duration": 5,
+      "view": "standing",
+      "reps": 1,
+      "marks": {
+        "start": 0,
+        "mid": 1,
+        "work": 2
+      }
     },
     "gluteStretchL": {
-      "duration": 6,
-      "view": "floor"
+      "duration": 5,
+      "view": "floor",
+      "reps": 1,
+      "marks": {
+        "start": 0,
+        "mid": 1.067,
+        "work": 1.933
+      }
     },
     "gluteStretchR": {
-      "duration": 6,
-      "view": "floor"
+      "duration": 5,
+      "view": "floor",
+      "reps": 1,
+      "marks": {
+        "start": 0,
+        "mid": 1.067,
+        "work": 1.933
+      }
     }
   }
 }

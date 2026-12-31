@@ -1,11 +1,11 @@
 {
-  "name": "Isahhah \u2014 Build your strength",
+  "name": "Isahhah — Build your strength",
   "short_name": "isahhah",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#f2f4ed",
-  "theme_color": "#26372e",
+  "background_color": "#f5f4ec",
+  "theme_color": "#e4e2d4",
   "description": "Three weeks of varied home training with reusable 3D movement guides.",
   "icons": [
     {

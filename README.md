@@ -23,13 +23,35 @@ All runtime dependencies and media are served locally from this app. The pinned 
 
 `public/media/3d/instructor.glb` contains the approved female instructor in shorts and all 81 authored animations. The app plays them directly, with pause, front/side views and free camera rotation. The original approved squat MP4 remains available in `public/media/squat.mp4`.
 
-The editable source is `animation/source/instructor.blend`; textures are packed. Motion-authoring code lives in `animation/`. With Blender 4.5 LTS installed, rebuild with:
+Movements are written in `animation/motion/` and need only Node:
+
+- `moves.js` describes each exercise the way a coach would: tempo, joint angles, foot and hand contacts.
+- `rig.js` turns that into a pose: a bending spine, shoulder blades that follow the arms, feet that roll from heel to toe, hands and feet that stay where they are planted.
+- `timing.js` and `perform.js` add natural acceleration and let the arms, trunk and gaze trail the hips slightly.
+
+After changing a movement, write it into the model and refresh the pictures (see Illustrations):
 
 ```sh
-blender --background --python animation/build_library.py
+npm run motion
 ```
 
+`animation/motion/preview.html`, opened through the illustration server, shows filmstrips of the movements before they are written: run `strip(['squat','march'])` or `play('squat')` in the console. Demonstrations always play at the speed they are written, so tempo is set in `moves.js`, not in the app. `tests/motion.test.mjs` checks tempo, seamless loops and sudden jumps.
+
+The character itself comes from `animation/source/instructor.blend`; textures are packed. `animation/build_library.py` and the other Python files made the first version of the motion in Blender 4.5 LTS. Running that script replaces the current movements, so run `npm run motion` afterwards if the character ever has to be exported again.
+
 No MPFB installation or paid generation service is needed to rebuild from that source. MakeHuman assets are CC0; the asset license is included next to the source. Third-party Three.js and Kokoro licenses accompany their distributed files. The production bundle combines 44 previously generated coaching recordings with 39 recordings made locally using the Kokoro female voice. No new paid generation calls were made for this library.
+
+## Illustrations
+
+The pictures across the app are "motion plates": the same instructor drawn at the start, middle and working position of each movement. They are rendered from `instructor.glb` with the flat ink shading used by the live guide, so a picture always matches its animation. The finished files are in `public/media/plates/`, one per movement, plus the home-page figures; the sharing picture is `public/icons/share.jpg`.
+
+To redraw them after changing a movement, run the local studio, open http://localhost:8767, wait for the model to load and run `studio.publish()` in the browser console:
+
+```sh
+node animation/plates/server.mjs
+```
+
+Camera angles and moments are set per movement in `animation/plates/config.js`. Icons, progress chevrons and session timelines are drawn in `public/graphics.js`. The Inter typeface is served from `public/fonts/` with its licence.
 
 ## Verification and limits
 
