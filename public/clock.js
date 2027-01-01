@@ -7,6 +7,9 @@ export function consumeTime(state,kind,elapsed){
  return {active:active+(kind==='rest'?0:used),rest:state.rest+(kind==='rest'?used:0),remaining:Math.max(0,state.remaining-used),suspended:false};
 }
 
+// One tone each second for the last five of every movement and every break.
+export const beepDue=(second,last)=>second>0&&second<=5&&second!==last;
+
 // Advance one occurrence only. Skipping never credits unperformed time.
 export function advanceInterval(state,{skip=false}={}){
  const current=state.timeline[state.index];

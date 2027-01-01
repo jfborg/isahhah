@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {EXERCISES,SESSIONS,SESSION_PREPARATION,LEVELS,buildTimeline,activeSeconds,totalSeconds,included,safetyReasons,variation,CAP} from '../public/program.js';
-import {consumeTime} from '../public/clock.js';
+import {EXERCISES,SESSIONS,SESSION_PREPARATION,LEVELS,buildTimeline,activeSeconds,totalSeconds,included,safetyReasons,variation,CAP,FLOOR} from '../public/program.js';
+import {consumeTime,beepDue} from '../public/clock.js';
 function assertTwoMinuteBookends(timeline){
  for(const kind of ['warmup','cooldown']){
   const phase=timeline.filter(x=>x.kind===kind);
@@ -12,13 +12,28 @@ function assertTwoMinuteBookends(timeline){
  }
  assert.ok(timeline.slice(-4).some(x=>EXERCISES[x.id].family==='stretch'));
 }
+// Seven full breaks. At most two movements in a row, and never from standing to
+// the mat, or back, without a moment to change position.
+function verifyBreaks(t){
+ const rests=t.filter(x=>x.kind==='rest'),full=rests.filter(x=>!x.change),changes=rests.filter(x=>x.change);
+ assert.deepEqual(full.map(x=>x.seconds).sort(),[30,30,30,30,30,30,40]);
+ assert.ok(changes.length<=2&&changes.every(x=>x.seconds===10));
+ const rest=rests.reduce((sum,x)=>sum+x.seconds,0);assert.ok(rest>=220&&rest<=240,`${rest} seconds of breaks`);
+ const main=t.slice(4,-4);assert.ok(main[0].kind==='work'&&main.at(-1).kind==='work');
+ assert.equal(main.filter((x,i)=>x.kind==='rest'&&x.seconds===40&&main.slice(0,i).filter(y=>y.kind==='work').length===6).length,1);
+ let run=0;main.forEach((x,i)=>{
+  if(x.kind==='rest'){assert.equal(x.nextId,main[i+1].id);if(!x.change)run=0;return;}
+  assert.ok(++run<=2,'More than two movements without a full break');
+  const next=main[i+1];if(next?.kind==='work'){assert.equal(FLOOR.has(x.id),FLOOR.has(next.id),`${x.id} to ${next.id} changes position`);assert.notEqual(x.id,next.id);}
+ });
+}
 export function verifyProgramme(){
  let checks=0;
  for(const level of Object.keys(LEVELS))for(const days of [3,4,5])for(const equipment of [[],['mat','chair']])for(const choice of ['easier','standard','harder']){
   const families=[...new Set(Object.values(EXERCISES).map(e=>e.family))];
   const p={level,days,equipment,variations:Object.fromEntries(families.map(f=>[f,choice])),age:'18-39',pain:'none',floor:'yes',goal:'general'};
   assert.equal(SESSIONS.filter(s=>included(s,days)).length,days*3);
-  for(const s of SESSIONS){const t=buildTimeline(s,p);assert.equal(t.filter(x=>x.kind==='work').length,12);assert.equal(t.filter(x=>x.kind==='rest').length,11);assert.equal(t.filter(x=>x.kind==='rest'&&x.seconds===60).length,1);assert.equal(activeSeconds(t),240+12*LEVELS[level]);assert.equal(totalSeconds(t)-activeSeconds(t),360);assert.ok(activeSeconds(t)<=CAP);assert.ok(t.every(x=>!x.id||EXERCISES[x.id]));assertTwoMinuteBookends(t);if(!equipment.includes('chair'))assert.ok(!t.some(x=>x.id==='chairSquat'));checks++;}
+  for(const s of SESSIONS){const t=buildTimeline(s,p);assert.equal(t.filter(x=>x.kind==='work').length,12);verifyBreaks(t);assert.equal(activeSeconds(t),240+12*LEVELS[level]);assert.ok(activeSeconds(t)<=CAP);assert.ok(t.every(x=>!x.id||EXERCISES[x.id]));assertTwoMinuteBookends(t);if(!equipment.includes('chair'))assert.ok(!t.some(x=>x.id==='chairSquat'));checks++;}
  }
  const p={level:'regular',days:5,equipment:['chair'],age:'18-39',pain:'none',floor:'yes',goal:'general'};
  assert.deepEqual(buildTimeline(SESSIONS.find(s=>s.day===8),p).filter(x=>x.kind==='work').map(x=>x.station),[1,2,1,2,3,4,3,4,5,6,5,6]);
@@ -34,6 +49,14 @@ test('active cap, rests, phase boundaries and background suspension',()=>{
  const r=consumeTime({active:840,rest:30,remaining:30},'rest',1);assert.equal(r.active,840);assert.equal(r.rest,31);
  const boundary=consumeTime({active:10,rest:0,remaining:.1},'work',1);assert.equal(boundary.active,10.1);assert.equal(boundary.remaining,0);
  const suspend=consumeTime({active:10,rest:0,remaining:30},'work',45);assert.equal(suspend.active,10);assert.equal(suspend.remaining,30);assert.equal(suspend.suspended,true);
+});
+
+test('every movement and every break ends with five one-second tones',()=>{
+ for(const [kind,seconds] of [['warmup',30],['work',30],['work',50],['cooldown',30],['practice',20],['rest',30],['rest',40],['rest',10]]){
+  let s={active:0,rest:0,remaining:seconds},last=null;const tones=[];
+  while(s.remaining>.001){s=consumeTime(s,kind,.1);const second=Math.ceil(s.remaining);if(beepDue(second,last)){tones.push(second);last=second;}}
+  assert.deepEqual(tones,[5,4,3,2,1],kind);
+ }
 });
 
 test('session preparation varies, follows the main work and balances both sides',()=>{

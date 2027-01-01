@@ -4,9 +4,13 @@
 
 The first release contains three weeks of training: nine strength sessions and six optional low-impact conditioning sessions, with 81 animated movement guides and female coaching. The 81 count includes regressions, progressions, left/right guides, warm-ups and cooldowns. The schedule uses 50 distinct main-work station entries and retains the opening session for the final comparison.
 
-Sessions contain 10, 12 or 14 active minutes according to the selected level, including a 2-minute warm-up and a 2-minute cooldown with stretching. Each session has a warm-up and cooldown matched to its main movements, with four 30-second movements in each block. The first cooldown movement eases the pace before three targeted stretches. The preview explains the muscle focus and shows each demonstration. Day 19 repeats day 1 for comparison. Rest is tracked separately. Timed practice also counts toward the hard 15-minute active cap. Onboarding asks about experience, goals, equipment, schedule, floor capability and exercise restrictions before assigning a routine. Progress stays in the current browser.
+Sessions contain 10, 12 or 14 active minutes according to the selected level, including a 2-minute warm-up and a 2-minute cooldown with stretching. Each session has a warm-up and cooldown matched to its main movements, with four 30-second movements in each block. The first cooldown movement eases the pace before three targeted stretches. The preview explains the muscle focus and shows each demonstration. Day 19 repeats day 1 for comparison. Each session has six 30-second breaks and 40 seconds at the midpoint; other movements follow straight on, never more than two in a row, with a 10-second pause where that means moving between standing and the mat. Rest is tracked separately. Timed practice also counts toward the hard 15-minute active cap. Onboarding asks about experience, goals, equipment, schedule, floor capability and exercise restrictions before assigning a routine. Progress stays in the current browser.
 
 Each timed movement has a **Skip exercise** control (or **Skip practice**), and every rest has **Skip break** alongside the option to add 30 seconds. Skipping advances only the current interval, preserves pause/play state and credits no skipped time. Skips are saved in the session journal; a session with no active movement is not marked complete, and sessions with skipped movements are excluded from the day 1/day 19 comparison.
+
+The screen stays on during a running session, and for ten minutes after the last touch, key press or scroll, in browsers that support the Screen Wake Lock API (`public/stay-awake.js`).
+
+Countdown tones mark each of the last five seconds of every movement and break; **Tones** turns them off.
 
 ## Run and check
 

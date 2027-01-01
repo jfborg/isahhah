@@ -1,5 +1,6 @@
 // Drawn elements shared by every view: icons, rank chevrons, motion plates and
 // the session timeline. SVG attributes only, so the site needs no inline CSS.
+import {FLOOR} from './program.js';
 const PATHS={
  training:'<path d="M4 13l8-7 8 7M4 19.5l8-7 8 7"/>',
  play:'<path class="solid" d="M8 5.2v13.6L19 12z"/>',
@@ -24,7 +25,6 @@ export function rank(on,total=on,label=''){
  return `<svg class="rank" viewBox="0 0 40 ${h}" ${label?`role="img" aria-label="${label}"`:'aria-hidden="true"'} focusable="false">${Array.from({length:total},(_,i)=>{const y=h-14-i*step;return `<path class="${i<on?'on':''}" d="M3 ${y+11}L20 ${y}L37 ${y+11}"/>`;}).join('')}</svg>`;
 }
 
-const FLOOR=new Set(['push','fullPush','pausePush','bridge','bridgeHold','bridgeMarch','wRaise','wHold','wSupported','angel','deadbug','heelSlide','heelTap','sideL','sideR','sideFullL','sideFullR','bird','birdEasy','birdHold','plank','fullPlank','taps','weightShift','gluteStretchL','gluteStretchR']);
 const alias={sideRound:'sideR'};
 /** A motion plate: the start, middle and working position of one movement. */
 export function plate(id,{cls='',eager=false}={}){

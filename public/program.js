@@ -149,18 +149,40 @@ export function variation(id,p,round=0){
  }
  return id;
 }
+// Movements performed on the mat; the rest are standing.
+export const FLOOR=new Set(['push','fullPush','pausePush','bridge','bridgeHold','bridgeMarch','wRaise','wHold','wSupported','angel','deadbug','heelSlide','heelTap','sideL','sideR','sideFullL','sideFullR','bird','birdEasy','birdHold','plank','fullPlank','taps','weightShift','gluteStretchL','gluteStretchR']);
+export const BREAK=30,MIDPOINT=40,CHANGE=10;
+const changesPosition=(a,b)=>FLOOR.has(a)!==FLOOR.has(b);
+const oppositeSides=(a,b)=>/[LR]$/.test(a)&&/[LR]$/.test(b)&&a!==b&&a.slice(0,-1)===b.slice(0,-1);
+// How poorly two movements follow each other without a break. Lower is better.
+function linkCost(a,b){
+ if(oppositeSides(a,b))return -1;
+ const A=EXERCISES[a],B=EXERCISES[b];
+ return (changesPosition(a,b)?10:0)+(A.family===B.family?20:0)+(A.zone===B.zone&&A.zone!=='Conditioning'?3:0);
+}
+// Each round of six has five gaps. Two of them, never neighbours, lose their break,
+// so nobody works through more than two movements in a row.
+const LINKS=[[1,3],[0,3],[1,4],[0,2],[2,4],[0,4]];
+export function linkedGaps(ids){
+ const cost=pair=>pair.reduce((sum,g)=>sum+linkCost(ids[g],ids[g+1]),0);
+ return LINKS.reduce((best,pair)=>cost(pair)<cost(best)?pair:best);
+}
 export function buildTimeline(session,profile,baseline=null){
  const p=session.day===19&&baseline?{...profile,level:baseline.level,variations:baseline.variations}:profile;
  const seconds=LEVELS[p.level];if(!seconds)throw new Error('Unknown level');
  const order=session.week===2&&session.kind==='strength'?[0,1,0,1,2,3,2,3,4,5,4,5]:[0,1,2,3,4,5,0,1,2,3,4,5];
  const preparation=SESSION_PREPARATION[session.day];
  const timeline=preparation.warmup.map(id=>({id,kind:'warmup',seconds:30}));
- const seen={};
+ const seen={},rounds={};
+ const ids=order.map(station=>{const round=rounds[station]??0;rounds[station]=round+1;return variation(session.moves[station],p,round);});
+ const linked=new Set([...linkedGaps(ids.slice(0,6)),...linkedGaps(ids.slice(6)).map(g=>g+6)]);
  order.forEach((station,i)=>{
   const original=session.moves[station];const round=seen[station]??0;seen[station]=round+1;
-  const id=variation(original,p,round);
+  const id=ids[i],nextId=ids[i+1];
   timeline.push({id,original,kind:'work',seconds,station:station+1,interval:i+1,round:round+1});
-  if(i<11)timeline.push({kind:'rest',seconds:i===5?60:30,nextId:variation(session.moves[order[i+1]],p,seen[order[i+1]]??0)});
+  if(i===11)return;
+  if(!linked.has(i))timeline.push({kind:'rest',seconds:i===5?MIDPOINT:BREAK,nextId});
+  else if(changesPosition(id,nextId))timeline.push({kind:'rest',seconds:CHANGE,change:true,nextId});
  });
  timeline.push(...preparation.cooldown.map(id=>({id,kind:'cooldown',seconds:30})));
  if(activeSeconds(timeline)>CAP)throw new Error('Active time cap exceeded');
